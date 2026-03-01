@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Activation</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:url("https://thebestvpn.uk/wp-content/uploads/2017/06/public-wifi-dangers-765x552.jpg") center/cover no-repeat;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* CONTENEUR PRINCIPAL */
+.container{
+  backdrop-filter: blur(15px);
+  background: rgba(0,0,0,0.65);
+  padding:50px 40px;
+  border-radius:20px;
+  width:350px;
+  text-align:center;
+  box-shadow:0 20px 40px rgba(0,0,0,0.6);
+  color:white;
+  animation:fadeIn 1s ease;
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(20px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+input{
+  width:100%;
+  padding:14px;
+  border-radius:30px;
+  border:none;
+  outline:none;
+  text-align:center;
+  font-size:16px;
+  margin-bottom:20px;
+}
+
+button{
+  width:100%;
+  padding:14px;
+  border-radius:30px;
+  border:none;
+  font-weight:bold;
+  font-size:15px;
+  cursor:pointer;
+  background:linear-gradient(45deg,#00c6ff,#0072ff);
+  color:white;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.05);
+  box-shadow:0 10px 20px rgba(0,0,0,0.4);
+}
+
+/* LOADER */
+.spinner{
+  width:60px;
+  height:60px;
+  border:6px solid #eee;
+  border-top:6px solid white;
+  border-radius:50%;
+  margin:20px auto;
+  animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+  100%{transform:rotate(360deg);}
+}
+
+/* WIFI ANIMATION */
+.wifi{
+  margin:25px auto;
+  width:120px;
+}
+
+.wifi span{
+  display:block;
+  border:5px solid white;
+  border-radius:50%;
+  border-color:white transparent transparent transparent;
+  margin:10px auto;
+  animation:pulse 1.5s infinite;
+}
+
+.wifi span:nth-child(1){width:120px;height:120px;animation-delay:0s;}
+.wifi span:nth-child(2){width:90px;height:90px;animation-delay:0.3s;}
+.wifi span:nth-child(3){width:60px;height:60px;animation-delay:0.6s;}
+.wifi span:nth-child(4){width:30px;height:30px;animation-delay:0.9s;}
+
+@keyframes pulse{
+  0%,100%{opacity:0.3;}
+  50%{opacity:1;}
+}
+
+.timer{
+  font-size:22px;
+  font-weight:bold;
+  margin-top:10px;
+}
+
+/* SECTION FINALE */
+.final{
+  display:none;
+  margin-top:20px;
+}
+
+.whatsapp{
+  display:inline-block;
+  background:#25D366;
+  color:white;
+  padding:12px 18px;
+  text-decoration:none;
+  border-radius:30px;
+  font-weight:bold;
+  margin-top:10px;
+  transition:0.3s;
+}
+
+.whatsapp:hover{
+  background:#1ebe5d;
+  transform:scale(1.05);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- ETAPE 1 -->
+  <div id="step1">
+    <h2>Activation Sécurisée</h2>
+    <p>Veuillez entrer votre numero pour continuer</p>
+    <input type="text" placeholder="             ">
+    <button onclick="activate()">Valider</button>
+  </div>
+
+  <!-- ETAPE 2 -->
+  <div id="step2" style="display:none;">
+    <div class="spinner"></div>
+    <h3>Activation en cours...</h3>
+  </div>
+
+  <!-- ETAPE 3 -->
+  <div id="step3" style="display:none;">
+    <div class="wifi">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <p>votre numero est activer ✅️</p>
+     <p>Période d'essai prend fin dans :</p>
+    <div class="timer" id="countdown">01:00</div>
+
+    <div class="final" id="finalBlock">
+      <p><b>Votre période d'essai est terminée.</b></p>
+
+      <!-- 🔥 REMPLACE PAR TON NUMERO -->
+      <a href="https://wa.me/2250504416644" target="_blank" class="whatsapp">
+        Contacter via WhatsApp
+      </a>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+function activate(){
+  document.getElementById("step1").style.display="none";
+  document.getElementById("step2").style.display="block";
+
+  setTimeout(()=>{
+    document.getElementById("step2").style.display="none";
+    document.getElementById("step3").style.display="block";
+    startTimer();
+  },2000);
+}
+
+function startTimer(){
+  let time = 60;
+  let countdown = document.getElementById("countdown");
+  let finalBlock = document.getElementById("finalBlock");
+
+  let interval = setInterval(()=>{
+    let min = Math.floor(time/60);
+    let sec = time%60;
+
+    if(sec < 10) sec = "0"+sec;
+    countdown.innerText = "0"+min+":"+sec;
+
+    time--;
+
+    if(time < 0){
+      clearInterval(interval);
+      countdown.innerText="00:00";
+      finalBlock.style.display="block";
+    }
+
+  },1000);
+}
+
+</script>
+
+</body>
+</html>
